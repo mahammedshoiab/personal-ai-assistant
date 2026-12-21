@@ -64,8 +64,8 @@ export default async (request) => {
     }
 
     const models = [
-      "gemini-3.8-flash",
-      "gemini-3.5-flash-lite"
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite"
     ];
 
     let lastError = "AI service is temporarily unavailable.";
@@ -76,6 +76,7 @@ export default async (request) => {
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
           {
             method: "POST",
+            signal: AbortSignal.timeout(8000),
             headers: {
               "Content-Type": "application/json",
               "x-goog-api-key": apiKey
